@@ -4,6 +4,7 @@
 > Built for **Silicon Valley Buildathon 2026**
 
 [![Live App](https://img.shields.io/badge/Live_Demo-GitHub_Pages-15803D?style=flat-square)](https://ihnpop.github.io/runwaylab/)
+[![Video Demo](https://img.shields.io/badge/YouTube-Demo_Video-DC2626?style=flat-square)](https://youtu.be/mTocCKrGt-c)
 [![License](https://img.shields.io/badge/License-MIT-B45309?style=flat-square)](./LICENSE)
 
 ![RunwayLab Cover](./docs/cover.png)
