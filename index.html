@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RunwayLab — Startup Runway, Unit Economics &amp; Monte Carlo Stress-Test Workbench</title>
+    <meta
+      name="description"
+      content="Zero-server startup &amp; indie-builder financial workbench: Default Alive/Dead modeling, 500-trial seeded Monte Carlo cash fan chart, LLM COGS sensitivity, and one-click survival levers."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#141518"/>
+            <path d="M6 22L13 15L18 18L26 9" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="9" r="2.5" fill="#22C55E"/>
+            <path d="M6 25H26" stroke="#FAF7F2" stroke-width="1.5" stroke-opacity="0.45"/>
+          </svg>
+          <div>
+            <div class="brand-name">RunwayLab</div>
+            <div class="brand-sub">Startup Cash Runway · Default Alive/Dead · 500-Trial Monte Carlo</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge-pill">100% Local · Zero Uploads</span>
+          <button type="button" id="btn-export-memo" class="btn-outline">Export Memo (.md)</button>
+          <button type="button" id="btn-export-csv" class="btn-outline">Export CSV</button>
+          <button type="button" id="btn-theme" class="icon-btn" aria-label="Toggle dark and light theme" title="Toggle theme">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-shell">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <h1>Know whether your startup is Default Alive before your spreadsheet hides the cliff.</h1>
+          <p>
+            Early founders and indie builders lose months to fragile spreadsheets that ignore per-user LLM inference COGS, churn variance, and hiring shocks. RunwayLab simulates 24-month cashflow plus 500 deterministic Monte Carlo stress trials right in your browser.
+          </p>
+        </div>
+
+        <div class="verdict-panel tone-dead" id="verdict-panel" aria-live="polite">
+          <div class="verdict-head">
+            <span class="verdict-title">Paul Graham Survival Verdict</span>
+            <span class="mono verdict-badge" id="verdict-badge">DEFAULT DEAD</span>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-k">Runway</span>
+              <strong class="mono kpi-v" id="kpi-runway">—</strong>
+              <span class="kpi-s" id="kpi-prof">—</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-k">24m Survival</span>
+              <strong class="mono kpi-v" id="kpi-survival">—</strong>
+              <span class="kpi-s">500 MC trials</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-k">LTV : CAC</span>
+              <strong class="mono kpi-v" id="kpi-ltvcac">—</strong>
+              <span class="kpi-s" id="kpi-payback">—</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-k">Month-12 ARR</span>
+              <strong class="mono kpi-v" id="kpi-arr12">—</strong>
+              <span class="kpi-s" id="kpi-arr24">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Presets and survival levers">
+        <div class="preset-group">
+          <button type="button" class="preset-btn active" data-preset="ai_devtool">AI DevTool (Seed)</button>
+          <button type="button" class="preset-btn" data-preset="student_saas">Student Indie SaaS</button>
+          <button type="button" class="preset-btn" data-preset="hardware_preseed">Pre-Seed Robotics / IoT</button>
+        </div>
+        <div class="lever-group">
+          <button type="button" class="lever-btn" data-lever="cut_llm_40">-40% LLM COGS</button>
+          <button type="button" class="lever-btn" data-lever="annual_billing">+Annual Billing</button>
+          <button type="button" class="lever-btn" data-lever="delay_hire_6">Delay Hire +6m</button>
+          <button type="button" class="lever-btn lever-primary" data-lever="optimize_all">Run Full Survival Playbook</button>
+          <button type="button" id="btn-reset" class="btn-outline" hidden>Reset Preset</button>
+        </div>
+      </section>
+
+      <div class="delta-banner" id="delta-banner" hidden>
+        <strong>Survival Lever Simulated:</strong>
+        <span id="delta-text">—</span>
+      </div>
+
+      <div class="workbench">
+        <!-- LEFT: Model Parameters -->
+        <aside class="panel inputs-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Operating Assumptions</h2>
+              <p class="panel-sub">Edit any input to recalculate cashflow &amp; 500 Monte Carlo trials live.</p>
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <label class="field">
+              <span>Starting Cash ($)</span>
+              <input id="in-cash" type="number" step="5000" min="0" />
+            </label>
+            <label class="field">
+              <span>Monthly Fixed Burn ($)</span>
+              <input id="in-fixedBurn" type="number" step="500" min="0" />
+            </label>
+            <label class="field">
+              <span>Active Customers</span>
+              <input id="in-customers" type="number" step="5" min="0" />
+            </label>
+            <label class="field">
+              <span>Monthly ARPU ($)</span>
+              <input id="in-arpu" type="number" step="1" min="1" />
+            </label>
+            <label class="field">
+              <span>LLM / Infra COGS / User ($)</span>
+              <input id="in-cogsPerUser" type="number" step="0.5" min="0" />
+            </label>
+            <label class="field">
+              <span>Monthly Logo Churn (%)</span>
+              <input id="in-monthlyChurnPct" type="number" step="0.2" min="0" max="60" />
+            </label>
+            <label class="field">
+              <span>MoM New-User Growth (%)</span>
+              <input id="in-momGrowthPct" type="number" step="1" min="-25" max="80" />
+            </label>
+            <label class="field">
+              <span>Customer Acquisition CAC ($)</span>
+              <input id="in-cac" type="number" step="10" min="0" />
+            </label>
+            <label class="field">
+              <span>Planned Hire Month (0 = none)</span>
+              <input id="in-hireMonth" type="number" step="1" min="0" max="24" />
+            </label>
+            <label class="field">
+              <span>Added Hire Burn ($/mo)</span>
+              <input id="in-hireMonthlyCost" type="number" step="1000" min="0" />
+            </label>
+            <label class="field field-wide">
+              <span>Annual Upfront Billing Share (%)</span>
+              <input id="in-annualSharePct" type="number" step="5" min="0" max="100" />
+            </label>
+          </div>
+
+          <div class="unit-summary">
+            <div class="unit-row"><span>Gross Margin</span><strong class="mono" id="stat-margin">—</strong></div>
+            <div class="unit-row"><span>Customer LTV</span><strong class="mono" id="stat-ltv">—</strong></div>
+            <div class="unit-row"><span>12m Burn Multiple</span><strong class="mono" id="stat-burn-mult">—</strong></div>
+            <div class="unit-row"><span>M24 Cash P10 (Bear)</span><strong class="mono" id="stat-p10">—</strong></div>
+            <div class="unit-row"><span>M24 Cash P50 (Median)</span><strong class="mono" id="stat-p50">—</strong></div>
+            <div class="unit-row"><span>M24 Cash P90 (Bull)</span><strong class="mono" id="stat-p90">—</strong></div>
+          </div>
+        </aside>
+
+        <!-- RIGHT: Monte Carlo Chart + Cashflow Ledger -->
+        <div class="right-col">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>24-Month Cash Trajectory &amp; Monte Carlo Stress Band</h2>
+                <p class="panel-sub">Shaded P10–P90 band perturbs churn (±35%), growth (±32%), and LLM COGS (±25%) across 500 seeded trials.</p>
+              </div>
+              <div class="legend">
+                <span class="leg"><i class="dot dot-base"></i>Base Plan</span>
+                <span class="leg"><i class="dot dot-p50"></i>P50 Median</span>
+                <span class="leg"><i class="dot dot-band"></i>P10–P90 Band</span>
+              </div>
+            </div>
+            <div id="fan-chart" class="fan-chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Quarterly Cashflow &amp; Burn Checkpoint Ledger</h2>
+                <p class="panel-sub">Deterministic operating milestones across Months 0–24 (full 24-month breakdown in CSV export).</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>Users</th>
+                    <th>MRR</th>
+                    <th>Gross Profit</th>
+                    <th>Total OpEx</th>
+                    <th>Net Cashflow</th>
+                    <th>Ending Cash</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p><strong>Iteration &amp; Verification:</strong> Deterministic Mulberry32 Monte Carlo PRNG, 0%-churn LTV guard, interpolated zero-cash cliff, and 6/6 automated Node.js engine tests.</p>
+        <p class="mono">RunwayLab · Silicon Valley Buildathon · Zero-Server · MIT License</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
